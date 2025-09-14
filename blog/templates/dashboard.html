@@ -1,0 +1,110 @@
+{% extends "main.html" %}
+{% block content %}
+ <div class="container mt-4">
+        <div class="username">
+            <h2>Hi,{{user.username}}</h2>
+        </div>
+        {% if messages%}
+  {% for message in messages %}
+  <div class="alert alert-danger" role="alert">
+    {{message}}
+  </div>
+  {%endfor%}
+  {%endif%}
+
+
+  {%for error in form.non_field.errors%}
+  <div>
+    <span class'fw-bold'>{{error}}</span>
+  </div>
+  {%endfor%}
+
+  {% for field in form%}
+        {% if field.errors%}
+        <div class='col-12'>
+            <span class='fw-bold'>{{field.label_tag}}</span>
+            {%for error in field.errors%}
+            <span class'fw-bold'>{{error}}</span>
+            {%endfor%}
+        </div>
+        {%endif%}
+  {%endfor%}
+
+
+        <div class="posts">
+            <center><a href="{% url 'newpost' %}"class="btn btn-primary">New</a></center>
+            <h3>My Posts</h3>
+            <div class="container">
+                <div class="row">
+                        {% if page_obj %}
+            {% for post in page_obj%}
+            <div class="col-md-4 m-2">
+                <div class="card p-3">
+                    <div class="card-title"><b>{{post.title}}</b></div>
+                    <div class="card-body d-flex">
+                        <img src="{{post.formatted_img_url}}" height="40%" width="40%" alt="image1">
+                        <div class="card-text ps-2">{{post.content|truncatewords:8}} </div>
+                    </div>
+                    <div class="d-flex">
+                     <a class="btn btn-primary mt-2 ms-3" href= {% url "detail" slug=post.slug %}>read more</a>
+                     <a class="text-decoration-none text-dark fw-bold mt-2 ms-3 text-align-end" href= "">{{post.category.name}}</a>
+                    </div>
+                    <div class="d-flex">
+                     <a class="btn btn-warning mt-2 ms-3" href= {% url "editpost" post_id=post.id %}>Edit</a>
+                    <button class="btn btn-danger mt-2 ms-3" onclick="confirmBeforeDelete('{% url "deletepost" post_id=post.id %}')" >Delete</button>
+                    <a class="btn btn-warning mt-2 ms-3" href= {% url "publishpost" post_id=post.id %}>publish_post</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+                        <div class="col-12 my-3">
+                        {% if page_obj.has_other_pages %}
+                            <nav aria-label="Page navigation">
+                                <ul class="pagination">
+                                    {%if page_obj.has_previous%}
+                                        <li class="page-item">
+                                            <a class="page-link" href="?page=1" aria-label="First">
+                                                <span aria-hidden="true">&laquo; first</span>
+                                            </a>
+                                        </li>
+                                        <li class="page-item">
+                                            <a class="page-link" href="?page={{page_obj.previous_page_number}}" aria-label="Previous">
+                                                <span aria-hidden="true">previous</span>
+                                            </a>
+                                        </li>
+                                    {%endif%} 
+                                    <li class="page-item"><span class="page-link">Page {{page_obj.number}} of {{page_obj.paginator.num_pages}}.</span></li>
+                                    {%if page_obj.has_next%}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{page_obj.next_page_number}}" aria-label="Next">
+                                            <span aria-hidden="true">next</span>
+                                        </a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{page_obj.paginator.num_pages}}" aria-label="Last">
+                                            <span aria-hidden="true">last &raquo;</span>
+                                        </a>
+                                    </li>
+                                    {%endif%}
+                                </ul>
+                            </nav>
+                        {%endif%}
+                        
+                    </div>
+            {% else %}
+            <div class="container">No post yet...</div>
+            {%endif%}
+                    </div>
+                </div>
+            </div>
+    </div>
+    <script>
+        function confirmBeforeDelete(url) {
+            var userConfirmed = confirm("Are you sure want to delete?")
+
+            if (userConfirmed) {
+                window.location.href = url
+            }
+        }
+    </script>
+{% endblock %}

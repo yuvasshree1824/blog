@@ -1,0 +1,68 @@
+{% extends "main.html" %}
+{% block content%}
+<div class="container" style="margin-top: 50px; margin-left: 200px;">
+  {% if messages%}
+  {% for message in messages %}
+  <div class="alert alert-danger" role="alert">
+    {{message}}
+  </div>
+  {%endfor%}
+  {%endif%}
+
+
+  {%for error in form.non_field.errors%}
+  <div>
+    <span class'fw-bold'>{{error}}</span>
+  </div>
+  {%endfor%}
+
+  {% for field in form%}
+        {% if field.errors%}
+        <div class='col-12'>
+            <span class='fw-bold'>{{field.label_tag}}</span>
+            {%for error in field.errors%}
+            <span class'fw-bold'>{{error}}</span>
+            {%endfor%}
+        </div>
+        {%endif%}
+  {%endfor%}
+
+
+    
+    <div class="card" style="height: auto; width: 1000px;">
+      <div class="card-body">
+        <center><h1>Register Form</h1></center>
+        <div class="card-title">
+          <form class="p-3" method="post">
+            {% csrf_token %}
+            <div class="form-group p-2">
+              <label for="username">Username:</label>
+              <input type="text" id="username" name="username" class="form-control">
+           
+            </div>
+            <div class="form-group p-2">
+              <label for="email">Email:</label>
+              <input type="text" id="email" name="email" class="form-control">
+            </div>
+            <div class="form-group p-2">
+              <label for="password">Password:</label>
+              <input type="password" id="password" name="password" class="form-control">
+              <div class="error" id="passwordError"></div>
+            </div>
+            <div class="form-group p-2">
+              <label for="repassword">Re-Password:</label>
+              <input type="password" id="re-password" name="repassword" class="form-control">
+              <div class="error" id="rePasswordError"></div>
+            </div>
+            <div class="form-group mt-4">
+              <button class="btn btn-danger">Register</button>
+            </div>
+            <div class="text-end p-3">
+              <a href="{% url 'login'%}">Already Registered User</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endblock %}

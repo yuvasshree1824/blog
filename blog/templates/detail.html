@@ -1,0 +1,21 @@
+{%extends "main.html" %}
+
+{%block content%}
+
+    <div class="d-flex m-4">
+        <div class="post">
+            <h2 class="post-title">{{post.title}}</h2><p><b>{{post.category.name}}</b></p>
+            <p>{{post.created_at}}</p>
+            <img src={{post.img_url}} height="50%" width="50%" class="post-image m-4">
+            <p class="post-content">{{post.content}}</p>
+        </div>
+        <div class="related post">
+            <h3>Related posts</h3>
+            <ul>
+                {% for related_post in related_posts%}
+                <li><a href={% url 'detail' slug=related_post.slug %}>{{related_post.title}}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+{% endblock %}

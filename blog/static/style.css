@@ -1,0 +1,42 @@
+        @media screen and (min-width: 720px) {
+               .navbar-collapse{
+                margin-left: 70%;
+             }    
+               .about{
+                font-size: 25px;
+                text-align: justify;
+        }  
+                .post-content{
+                        font-size: 25px;
+                        text-align: justify;
+                }
+                .form{
+                        font-size: 25px;
+                }
+                
+        }
+        @media screen and (max-width:500px) {
+                .about{
+             margin: 20%;
+             text-align: justify;   
+        }
+        .post-content{
+        
+                text-align: justify;
+        }
+
+                
+        }
+       .form-control {
+                        margin: 10px;
+                }
+        .nav-link{
+                color: white;
+        }
+        .nav-link:hover{
+                font-size: larger;
+        }
+        .about{
+                background-color: rgba(235, 227, 227, 0.432);
+        }
+      

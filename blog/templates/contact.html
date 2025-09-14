@@ -1,0 +1,42 @@
+{% extends "main.html" %}
+{% block content%}
+<div class=" m-5" >
+        <h1>Contact us</h1>
+        {% for field in form%}
+        {% if field.errors%}
+        <div class='col-12'>
+            <span class='fw-bold'>{{field.label_tag}}</span>
+            {%for error in field.errors%}
+            <span class'fw-bold'>{{error}}</span>
+            {%endfor%}
+        </div>
+        {%endif%}
+        {%endfor%}
+
+        {%if Successful_message%}
+        <div class"alert alert-success" role="alert">{{Successful_message}}</div>
+        {%endif%}
+        <form class="form m-4" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="controll-label" for="name">Username: </label>
+                <input type="text" class="form-control" placeholder="Enter your name" name="name" value={{name}}>
+            </div>
+            <div class="form-group">
+                <label class="controll-label" for="email">Email id: </label>
+                <input type="email" class="form-control" placeholder="Enter your Email id" name="email" value={{email}}>
+            </div>
+            <div class="form-group">
+                <label class="controll-label" for="message">Message: </label>
+                <div >
+                      <textarea type="text" class="form-control" placeholder="Enter your phone message" cols="10" name="message" value="message"></textarea>
+                </div>
+            </div>
+
+            <div class="form-group m-4">
+                <button class="btn btn-warning" type="submit" >submit</button>
+            </div>
+        </form>
+    </div>
+    
+{% endblock %}

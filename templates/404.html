@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Body styling */
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    /* Container */
+    .container {
+      max-width: 600px;
+      padding: 20px;
+    }
+
+    /* Big 404 */
+    .container h1 {
+      font-size: 8rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    /* Subtitle */
+    .container h2 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    /* Description */
+    .container p {
+      font-size: 1rem;
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      background: #fff;
+      color: #0078ff;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #0078ff;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>404</h1>
+    <h2>Oops! Page Doesn’t Exist</h2>
+    <p>The page you’re looking for might have been removed, had its name changed, or is temporarily unavailable.</p>
+    <a href={% url 'index'%} class="btn">Go Back Home</a>
+  </div>
+</body>
+</html>
